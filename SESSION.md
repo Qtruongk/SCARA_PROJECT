@@ -1,7 +1,7 @@
 # TIẾN ĐỘ DỰ ÁN
 
 **Đề tài:** Nghiên cứu, phát triển hệ thống điều khiển và giám sát Robot SCARA gắp chuyển Wafer bán dẫn tích hợp Thị giác máy tính  
-**Cập nhật:** 30/10/2026  
+**Cập nhật:** 01/12/2026  
 
 ---
 
@@ -49,18 +49,18 @@
 | STT | Hạng mục công việc | Mô tả chi tiết | Trạng thái |
 | :---: | :--- | :--- | :---: |
 | 1 | **Nghiên cứu & Phát triển mô hình AI (Deep Learning)** | Thu thập và gán nhãn tập dữ liệu ảnh Wafer & hộp FOUP trong điều kiện phản xạ quang học thực tế; huấn luyện mô hình AI (YOLO / Segmentation) để phát hiện vị trí phôi, phân loại trạng thái khay và phát hiện lỗi bề mặt (mẻ cạnh, xước vỡ); tối ưu hóa suy luận thời gian thực (ONNX Runtime / TensorRT) tích hợp vào phần mềm C#. | ✅ Hoàn thành |
-| 2 | **Nhúng bộ suy luận AI thời gian thực (Real-time AI Inference Engine)** | Tích hợp ONNX Runtime / TensorRT vào phần mềm điều khiển C#, tối ưu hóa pipeline xử lý ảnh và luồng suy luận đa luồng đồng bộ với Camera Live View, đảm bảo độ trễ thấp không làm trễ chu trình điều khiển robot. | ⏳ Chờ thực hiện |
-| 3 | **AI nhận diện tâm và góc định hướng Wafer (Pre-alignment)** | Tự động phát hiện biên dạng tròn phiến Wafer để xác định tâm thực $(X, Y)$ và dò vết khuyết (Notch/Flat) tính góc xoay $\theta$, phục vụ căn chỉnh góc trước khi gắp. | ⏳ Chờ thực hiện |
-| 4 | **AI ánh xạ khay FOUP & Kiểm tra slot (Wafer Mapping)** | Ứng dụng Camera và mô hình AI nhận diện sự hiện diện của Wafer trong từng slot của FOUP, phát hiện lỗi đặt chéo (*Cross-slot*) hoặc nhầm tầng (*Double-slot*). | ⏳ Chờ thực hiện |
-| 5 | **AI kiểm định chất lượng bề mặt & Giám sát an toàn (Defect Inspection)** | Kết hợp mô hình AI và xử lý ảnh để kiểm tra phôi sau khi hút (phát hiện mẻ cạnh, trượt phôi, lệch giác hút) và giám sát liên tục quá trình chuyển giao Wafer an toàn. | ⏳ Chờ thực hiện |
-| 6 | **Bù trừ sai lệch tọa độ tự động (Vision-Guided Offset)** | Tự động tính toán sai lệch vị trí/góc xoay thực tế so với danh định và bù trừ trực tiếp vào quỹ đạo di chuyển của Robot SCARA để gắp/đặt chính xác tuyệt đối. | ⏳ Chờ thực hiện |
+| 2 | **Nhúng bộ suy luận AI thời gian thực (Real-time AI Inference Engine)** | Tích hợp ONNX Runtime / TensorRT vào phần mềm điều khiển C#, tối ưu hóa pipeline xử lý ảnh và luồng suy luận đa luồng đồng bộ với Camera Live View, đảm bảo độ trễ thấp không làm trễ chu trình điều khiển robot. | ✅ Hoàn thành |
+| 3 | **AI nhận diện tâm và góc định hướng Wafer (Pre-alignment)** | Tự động phát hiện biên dạng tròn phiến Wafer để xác định tâm thực $(X, Y)$ và dò vết khuyết (Notch/Flat) tính góc xoay $\theta$, phục vụ căn chỉnh góc trước khi gắp. | ✅ Hoàn thành |
+| 4 | **AI ánh xạ khay FOUP & Kiểm tra slot (Wafer Mapping)** | Ứng dụng Camera và mô hình AI nhận diện sự hiện diện của Wafer trong từng slot của FOUP, phát hiện lỗi đặt chéo (*Cross-slot*) hoặc nhầm tầng (*Double-slot*). | ✅ Hoàn thành |
+| 5 | **AI kiểm định chất lượng bề mặt & Giám sát an toàn (Defect Inspection)** | Kết hợp mô hình AI và xử lý ảnh để kiểm tra phôi sau khi hút (phát hiện mẻ cạnh, trượt phôi, lệch giác hút) và giám sát liên tục quá trình chuyển giao Wafer an toàn. | ✅ Hoàn thành |
+| 6 | **Bù trừ sai lệch tọa độ tự động (Vision-Guided Offset)** | Tự động tính toán sai lệch vị trí/góc xoay thực tế so với danh định và bù trừ trực tiếp vào quỹ đạo di chuyển của Robot SCARA để gắp/đặt chính xác tuyệt đối. | ✅ Hoàn thành |
 
 ## Phase 5: Nghiên cứu & Tăng tốc phần cứng trên nền tảng FPGA (FPGA-based Acceleration & Control)
 
 | STT | Hạng mục công việc | Mô tả chi tiết | Trạng thái |
 | :---: | :--- | :--- | :---: |
-| 1 | **Nghiên cứu kiến trúc & Lựa chọn phần cứng SoC/FPGA** | Khảo sát nền tảng FPGA/SoC công nghiệp (Xilinx Zynq UltraScale+ / AMD Kria SOM hoặc tương đương); xây dựng kiến trúc đồng thiết kế Phần cứng/Phần mềm (HW/SW Co-design): phân bổ tác vụ điều khiển cấp cao trên ARM Processing System (PS) và tăng tốc xử lý dữ liệu song song trên Programmable Logic (PL). | ⏳ Chờ thực hiện |
-| 2 | **Thiết kế IP Core tiền xử lý ảnh thời gian thực trên FPGA** | Phát triển các khối IP Core phần cứng (Verilog/VHDL hoặc HLS) thực hiện tiền xử lý luồng video độ phân giải cao: cân bằng trắng, lọc nhị phân thích nghi, khử nhiễu và phát hiện biên dạng tròn phiến Wafer với độ trễ cực thấp (cấp vi giây) và thông lượng cao (High Throughput). | ⏳ Chờ thực hiện |
-| 3 | **Triển khai tăng tốc suy luận mô hình AI (DPU on FPGA)** | Lượng tử hóa mô hình Deep Learning (INT8/FP16) và nạp lên bộ vi xử lý nơ-ron chuyên dụng (DPU - Deep Learning Processing Unit) trên FPGA; tối ưu hóa đường truyền dữ liệu AXI phục vụ nhận diện khuyết tật bề mặt Wafer và phân loại lỗi khay FOUP tốc độ cao. | ⏳ Chờ thực hiện |
-| 4 | **Thiết kế IP Core giám sát cảm biến & Đồng bộ an toàn** | Xây dựng khối phần cứng đọc tín hiệu áp suất chân không tốc độ cao qua SPI/I2C và phát xung kích hoạt đồng bộ (Trigger Synchronization) cho camera và van hút; tích hợp cơ chế ngắt phần cứng dừng khẩn cấp tức thì bảo vệ phiến silicon khi phát hiện tụt áp suất. | ⏳ Chờ thực hiện |
-| 5 | **Tích hợp hệ thống SoC/FPGA vào phần mềm điều khiển & Đánh giá hiệu năng** | Kết nối bo mạch FPGA với máy tính điều khiển IPC qua giao thức Ethernet/PCIe thời gian thực; thực hiện đo kiểm, đánh giá so sánh hiệu năng (độ trễ xử lý, FPS, mức tiêu thụ năng lượng và tính ổn định thời gian thực) giữa kiến trúc FPGA-based và hệ thống PC truyền thống. | ⏳ Chờ thực hiện |
+| 1 | **Nghiên cứu kiến trúc & Lựa chọn phần cứng SoC/FPGA** | Khảo sát nền tảng FPGA/SoC công nghiệp (Xilinx Zynq UltraScale+ / AMD Kria SOM hoặc tương đương); xây dựng kiến trúc đồng thiết kế Phần cứng/Phần mềm (HW/SW Co-design): phân bổ tác vụ điều khiển cấp cao trên ARM Processing System (PS) và tăng tốc xử lý dữ liệu song song trên Programmable Logic (PL). | ✅ Hoàn thành |
+| 2 | **Thiết kế IP Core tiền xử lý ảnh thời gian thực trên FPGA** | Phát triển các khối IP Core phần cứng (Verilog/VHDL hoặc HLS) thực hiện tiền xử lý luồng video độ phân giải cao: cân bằng trắng, lọc nhị phân thích nghi, khử nhiễu và phát hiện biên dạng tròn phiến Wafer với độ trễ cực thấp (cấp vi giây) và thông lượng cao (High Throughput). | ✅ Hoàn thành |
+| 3 | **Triển khai tăng tốc suy luận mô hình AI (DPU on FPGA)** | Lượng tử hóa mô hình Deep Learning (INT8/FP16) và nạp lên bộ vi xử lý nơ-ron chuyên dụng (DPU - Deep Learning Processing Unit) trên FPGA; tối ưu hóa đường truyền dữ liệu AXI phục vụ nhận diện khuyết tật bề mặt Wafer và phân loại lỗi khay FOUP tốc độ cao. | ✅ Hoàn thành |
+| 4 | **Thiết kế IP Core giám sát cảm biến & Đồng bộ an toàn** | Xây dựng khối phần cứng đọc tín hiệu áp suất chân không tốc độ cao qua SPI/I2C và phát xung kích hoạt đồng bộ (Trigger Synchronization) cho camera và van hút; tích hợp cơ chế ngắt phần cứng dừng khẩn cấp tức thì bảo vệ phiến silicon khi phát hiện tụt áp suất. | ✅ Hoàn thành |
+| 5 | **Tích hợp hệ thống SoC/FPGA vào phần mềm điều khiển & Đánh giá hiệu năng** | Kết nối bo mạch FPGA với máy tính điều khiển IPC qua giao thức Ethernet/PCIe thời gian thực; thực hiện đo kiểm, đánh giá so sánh hiệu năng (độ trễ xử lý, FPS, mức tiêu thụ năng lượng và tính ổn định thời gian thực) giữa kiến trúc FPGA-based và hệ thống PC truyền thống. | ✅ Hoàn thành |
